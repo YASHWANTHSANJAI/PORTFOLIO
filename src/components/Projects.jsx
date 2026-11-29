@@ -1,71 +1,159 @@
 import { projects } from '../data.js';
-import Panel from './Panel.jsx';
 import SectionHead from './SectionHead.jsx';
 
-const WAVE_DELAYS = [-0.1, -0.5, -0.2, -0.8, -0.3, -0.9, -0.4, -0.7, -0.15, -0.6, -0.35];
-
-function Viz({ type }) {
-  if (type === 'radar') return <div className="viz radar" aria-hidden="true"><i /><i /></div>;
-  if (type === 'wave') {
-    return (
-      <div className="viz wave" aria-hidden="true">
-        {WAVE_DELAYS.map((d, i) => <i key={i} style={{ animationDelay: `${d}s` }} />)}
-      </div>
-    );
-  }
-  if (type === 'ir') {
-    return (
-      <div className="viz ir" aria-hidden="true">
-        <svg viewBox="0 0 92 92">
-          <rect x="14" y="36" width="14" height="20" fill="none" stroke="#f2c14e" strokeWidth="1.6" />
-          <circle cx="21" cy="46" r="3" fill="#ff4a5a" />
-          <path className="w" d="M36 34q8 12 0 24" />
-          <path className="w w2" d="M46 28q12 18 0 36" />
-          <path className="w w3" d="M56 22q16 24 0 48" />
-          <path className="drop" d="M74 30c4 6 6 9 6 12a6 6 0 01-12 0c0-3 2-6 6-12z" />
-        </svg>
-      </div>
-    );
-  }
+/* ── Animated product scenes (one per project) ─────────────── */
+function BlindGuardScene() {
   return (
-    <div className="viz shield" aria-hidden="true">
-      <svg viewBox="0 0 92 92">
-        <path d="M46 14l24 9v18c0 16-10 28-24 35-14-7-24-19-24-35V23z" fill="rgba(214,31,48,.14)" stroke="#f2c14e" strokeWidth="1.6" />
-        <path className="chk" d="M35 46l8 8 15-16" fill="none" stroke="#ffe3a3" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <rect className="scan" x="22" y="18" width="48" height="2" fill="#ffe3a3" opacity=".7" />
-      </svg>
-    </div>
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <path className="sc-dim" d="M170 0v400M310 0v400" strokeDasharray="14 16" />
+      <path className="sc-dim" d="M60 0v400M420 0v400" />
+      {/* blind-spot cones */}
+      <path className="bg-cone" d="M200 250 L118 196 Q100 258 118 320 Z" />
+      <path d="M280 250 L362 196 Q380 258 362 320 Z" fill="rgba(212,176,106,.06)" stroke="rgba(212,176,106,.3)" />
+      <circle className="bg-ping" cx="200" cy="250" r="22" />
+      <circle className="bg-ping d2" cx="200" cy="250" r="22" />
+      <circle className="bg-ping" cx="280" cy="250" r="22" />
+      {/* truck, top-down */}
+      <rect className="sc-line" x="207" y="78" width="66" height="56" rx="10" />
+      <path className="sc-line" d="M215 92h50" opacity=".6" />
+      <rect className="sc-line" x="200" y="142" width="80" height="196" rx="6" />
+      <path className="sc-dim" d="M210 170h60M210 200h60M210 230h60M210 290h60M210 320h60" />
+      <circle className="sc-gold" cx="200" cy="250" r="4" /><circle className="sc-gold" cx="280" cy="250" r="4" />
+      {/* car entering the blind spot */}
+      <g className="bg-car">
+        <rect x="108" y="240" width="42" height="68" rx="10" fill="rgba(236,235,231,.06)" stroke="rgba(236,235,231,.55)" strokeWidth="1.4" />
+        <rect x="114" y="252" width="30" height="14" rx="4" fill="rgba(236,235,231,.12)" />
+      </g>
+      {/* alert readout */}
+      <g className="bg-alert">
+        <rect x="24" y="336" width="200" height="46" rx="10" fill="rgba(181,23,47,.16)" stroke="#e0344c" />
+        <circle className="sc-red" cx="44" cy="359" r="5" />
+        <text x="58" y="355" className="sc-txt" fill="#ecd6a4" style={{ fill: '#ecd6a4' }}>OBJECT IN BLIND SPOT</text>
+        <text x="58" y="371" className="sc-txt">0.8 m · BUZZER + LIGHT</text>
+      </g>
+      <text x="456" y="372" textAnchor="end" className="sc-txt">ULTRASONIC · ×2</text>
+    </svg>
   );
 }
+
+function SwachhFlushScene() {
+  const steps = [['DETECT', 80], ['VACATED', 187], ['FLUSH', 293], ['SANITISE', 400]];
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <rect className="sc-line" x="196" y="54" width="88" height="40" rx="8" />
+      <text x="240" y="79" textAnchor="middle" className="sc-txt">IR SENSOR</text>
+      <path className="sf-beam" d="M222 96v96M258 96v96" strokeWidth="1.4" />
+      <g className="sf-user">
+        <circle cx="240" cy="148" r="13" fill="rgba(236,235,231,.1)" stroke="rgba(236,235,231,.6)" strokeWidth="1.4" />
+        <path d="M216 196q0-26 24-26t24 26" fill="rgba(236,235,231,.06)" stroke="rgba(236,235,231,.6)" strokeWidth="1.4" />
+      </g>
+      <path className="sc-line" d="M176 206h128q-4 52-64 58q-60-6-64-58z" />
+      <path className="sc-dim" d="M200 264h80v14h-80z" />
+      <path className="sf-drop" d="M226 120c3 5 5 8 5 10a5 5 0 01-10 0c0-2 2-5 5-10z" />
+      <path className="sf-drop" style={{ animationDelay: '.25s' }} d="M240 116c3 5 5 8 5 10a5 5 0 01-10 0c0-2 2-5 5-10z" />
+      <path className="sf-drop" style={{ animationDelay: '.5s' }} d="M254 120c3 5 5 8 5 10a5 5 0 01-10 0c0-2 2-5 5-10z" />
+      <path className="sc-dim" d="M80 330H400" strokeWidth="2" />
+      <path className="sf-prog" d="M80 330H400" strokeWidth="2" style={{ strokeDasharray: 320, strokeDashoffset: 320 }} />
+      {steps.map(([t, x], i) => (
+        <g className="sf-step" key={t} style={{ '--sd': `${i * 2}s` }}>
+          <circle cx={x} cy="330" r="9" strokeWidth="1.4" />
+          <text x={x} y="360" textAnchor="middle" className="sc-txt">{t}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function OptimusScene() {
+  const bars = Array.from({ length: 40 }, (_, i) => i * 9);
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="orbG" cx="38%" cy="32%">
+          <stop offset="0" stopColor="#f6e6c0" /><stop offset=".35" stopColor="#d4b06a" />
+          <stop offset=".75" stopColor="#b5172f" /><stop offset="1" stopColor="#4a0812" />
+        </radialGradient>
+      </defs>
+      {bars.map((a, i) => (
+        <g key={a} transform={`rotate(${a} 240 160)`}>
+          <rect className="op-bar" x="238.5" y="80" width="3" height="20" rx="1.5" style={{ animationDelay: `${-((i * 37) % 12) / 10}s`, opacity: 0.35 + (i % 4) * 0.15 }} />
+        </g>
+      ))}
+      <circle className="op-orb" cx="240" cy="160" r="46" fill="url(#orbG)" />
+      <text x="240" y="244" textAnchor="middle" className="sc-txt" style={{ animation: 'blink 1.8s infinite' }}>● LISTENING</text>
+      <g className="op-l1">
+        <rect x="230" y="270" width="210" height="36" rx="12" fill="rgba(236,235,231,.07)" stroke="rgba(255,255,255,.14)" />
+        <text x="248" y="293" className="sc-txt" style={{ fill: '#ecebe7', fontFamily: 'Inter, sans-serif', fontSize: 13, letterSpacing: 0 }}>“Open YouTube”</text>
+      </g>
+      <g className="op-l2">
+        <rect x="40" y="318" width="250" height="36" rx="12" fill="rgba(181,23,47,.14)" stroke="rgba(224,52,76,.5)" />
+        <text x="58" y="341" className="sc-txt" style={{ fill: '#ecd6a4', fontFamily: 'Inter, sans-serif', fontSize: 13, letterSpacing: 0 }}>Opening YouTube for you.</text>
+      </g>
+    </svg>
+  );
+}
+
+function ScamShieldScene() {
+  const t = { fontFamily: 'Inter, sans-serif', fontSize: 13.5, letterSpacing: 0 };
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <rect x="100" y="56" width="280" height="160" rx="18" fill="rgba(236,235,231,.04)" stroke="rgba(255,255,255,.16)" />
+      <text x="122" y="86" className="sc-txt">SMS · UNKNOWN SENDER</text>
+      <text x="122" y="122" style={{ ...t, fill: '#ecebe7' }}>Your bank KYC expires today.</text>
+      <text x="122" y="146" style={{ ...t, fill: '#ecebe7' }}>Update now or your account</text>
+      <text x="122" y="170" style={t}><tspan fill="#ecebe7">will be blocked: </tspan><tspan className="ss-link" textDecoration="underline">bit.ly/kyc-upd8</tspan></text>
+      <rect className="ss-scan" x="100" y="100" width="280" height="2" fill="#d4b06a" opacity=".9" />
+      <g className="ss-verdict">
+        <rect x="100" y="240" width="280" height="70" rx="16" fill="rgba(181,23,47,.14)" stroke="#e0344c" />
+        <path d="M134 254l15 6v10c0 10-7 16-15 20-8-4-15-10-15-20v-10z" fill="rgba(224,52,76,.25)" stroke="#e0344c" strokeWidth="1.5" />
+        <path d="M128 268l12 12M140 268l-12 12" stroke="#ecd6a4" strokeWidth="2" strokeLinecap="round" transform="translate(0 -2)" />
+        <text x="166" y="270" style={{ ...t, fill: '#ecd6a4', fontWeight: 600, fontSize: 15 }}>Likely a scam</text>
+        <text x="166" y="292" style={{ ...t, fill: '#a3a29d', fontSize: 12.5 }}>Don’t click the link or share an OTP.</text>
+      </g>
+      <text x="240" y="352" textAnchor="middle" className="sc-txt">VERDICT READ ALOUD · CAUTIOUS BY DEFAULT</text>
+    </svg>
+  );
+}
+
+const SCENES = { radar: BlindGuardScene, ir: SwachhFlushScene, wave: OptimusScene, shield: ScamShieldScene };
 
 export default function Projects() {
   return (
     <section id="projects">
-      <SectionHead index="03 // Deployed builds" title="Things" outline="I’ve built"
-        note="Each project is a module in the suit — from embedded hardware that keeps people safe to software that protects them." />
-      <div className="diag-grid">
-        {projects.map(p => (
-          <Panel as="article" key={p.name} className="diag">
-            <div className="diag-head">
-              <Viz type={p.viz} />
-              <div className="diag-id">
-                <span className="code">{p.code}</span>
-                <h3>{p.name}</h3>
-                <p className="sub">{p.sub}</p>
-                <span className="stat">{p.status}</span>
-              </div>
-            </div>
-            <ul className="points">
-              {p.points.map(([k, v]) => <li key={k}><b>{k}</b>{v}</li>)}
-            </ul>
-            <div className="diag-foot">
-              <div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
-              {p.link
-                ? <a className="d-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                : <span className="d-link muted">Embedded system</span>}
-            </div>
-          </Panel>
-        ))}
+      <div className="wrap">
+        <SectionHead num="03" label="Projects" title={['Things', <><em>I’ve built</em></>]}
+          note="From embedded hardware that keeps people safe to software that protects them." />
+        <div className="cases">
+          {projects.map((p, i) => {
+            const Scene = SCENES[p.viz];
+            const [code, desc] = p.code.split(' // ');
+            return (
+              <article key={p.name} className={`case reveal${i % 2 ? ' flip' : ''}`}>
+                <div className="case-visual">
+                  <span className="scene-tag">{desc} · live demo</span>
+                  <Scene />
+                </div>
+                <div className="case-body">
+                  <div className="case-top"><b>{String(i + 1).padStart(2, '0')}</b>/ {String(projects.length).padStart(2, '0')}
+                    <span className="case-status"><i />{p.status}</span>
+                  </div>
+                  <p className="case-code">{code.replace('MOD-', 'PROJECT ')}</p>
+                  <h3>{p.name}</h3>
+                  <p className="case-sub">{p.sub}</p>
+                  <dl className="case-points">
+                    {p.points.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                  </dl>
+                  <div className="case-foot">
+                    <div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
+                    {p.link
+                      ? <a className="d-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                      : <span className="d-link muted">Hardware build</span>}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

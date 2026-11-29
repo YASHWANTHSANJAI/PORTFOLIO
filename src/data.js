@@ -25,7 +25,7 @@ export const facts = [
   { icon: 'cap', label: 'Institution', value: 'Kalasalingam Academy of Research and Education' },
   { icon: 'cal', label: 'Graduation', value: 'Class of 2029' },
   { icon: 'chip', label: 'Focus', value: 'Embedded Systems · VLSI · Hardware' },
-  { icon: 'signal', label: 'Comms protocols', languages: ['Tamil', 'English', 'Hindi'] },
+  { icon: 'signal', label: 'Languages', languages: ['Tamil', 'English', 'Hindi'] },
   { icon: 'check', label: 'Open to', value: 'Internships · Projects · Collaboration' },
 ];
 
@@ -111,9 +111,9 @@ export const training = [
 
 export const sections = [
   ['home', '00', 'Home'],
-  ['about', '01', 'Origin'],
-  ['skills', '02', 'Arsenal'],
+  ['about', '01', 'About'],
+  ['skills', '02', 'Skills'],
   ['projects', '03', 'Projects'],
-  ['learning', '04', 'Training'],
+  ['learning', '04', 'Learning'],
   ['contact', '05', 'Contact'],
 ];

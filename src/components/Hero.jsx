@@ -126,7 +126,7 @@ function NanoCore() {
         p.x += p.vx; p.y += p.vy;
         const depth = 0.55 + (tz + 1) * 0.3;
         const a = Math.min(1, depth);
-        cx.fillStyle = p.tone === 2 ? `rgba(255,240,210,${a})` : p.tone === 1 ? `rgba(255,70,86,${a * 0.9})` : `rgba(242,193,78,${a * 0.85})`;
+        cx.fillStyle = p.tone === 2 ? `rgba(242,234,218,${a * 0.9})` : p.tone === 1 ? `rgba(206,38,62,${a * 0.9})` : `rgba(212,176,106,${a * 0.85})`;
         const z = p.sz * (0.7 + depth * 0.6);
         cx.fillRect(p.x * S - z / 2, p.y * S - z / 2, z, z);
       }
@@ -169,7 +169,7 @@ function NanoCore() {
 
 export default function Hero({ resume }) {
   return (
-    <section className="hero" id="home">
+    <section className="hero wrap" id="home">
       <div>
         <div className="eyebrow"><i />Electronics &amp; Communication Engineering</div>
         <h1>I don’t stop at <em>how.</em><span>I chase the why.</span></h1>
@@ -179,7 +179,11 @@ export default function Hero({ resume }) {
           {resume && <a className="btn" href="/resume.pdf" download>Download résumé</a>}
           <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="hero-meta"><span>● Currently studying</span><span>ECE · Class of 2029</span><span>Curiosity → Engineering</span></div>
+        <div className="hero-meta">
+          <div><small>Currently</small><strong>B.Tech ECE student</strong></div>
+          <div><small>Graduating</small><strong>Class of 2029</strong></div>
+          <div><small>Focus</small><strong>Embedded · VLSI · Hardware</strong></div>
+        </div>
       </div>
       <NanoCore />
     </section>

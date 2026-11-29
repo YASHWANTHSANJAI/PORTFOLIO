@@ -44,7 +44,7 @@ export default function Boot() {
       cx.clearRect(0, 0, W, H);
       const go = goAt.current ? (t - goAt.current) / 900 : 0;         // 0 → 1 dissolve
       const charge = Math.min(1, el / 1500);
-      if (go === 0) { cx.fillStyle = '#070405'; cx.fillRect(0, 0, W, H); }
+      if (go === 0) { cx.fillStyle = '#0b0b0c'; cx.fillRect(0, 0, W, H); }
       for (const c of cells) {
         let s = go > 0 ? R * 1.04 : R * 0.94;
         let edge = 0;
@@ -56,9 +56,9 @@ export default function Boot() {
         }
         const lit = Math.max(0, Math.min(1, charge * 1.6 - (c.d / maxD) - c.n * 0.3));
         hex(c.x, c.y, s);
-        cx.fillStyle = edge ? `rgba(242,193,78,${0.25 + edge * 0.6})` : `rgb(${14 + lit * 22},${6 + lit * 4},${7 + lit * 4})`;
+        cx.fillStyle = edge ? `rgba(212,176,106,${0.15 + edge * 0.45})` : `rgb(${13 + lit * 12},${12 + lit * 6},${13 + lit * 6})`;
         cx.fill();
-        cx.strokeStyle = edge ? 'rgba(255,227,163,.9)' : `rgba(242,193,78,${0.05 + lit * 0.22})`;
+        cx.strokeStyle = edge ? 'rgba(236,214,164,.8)' : `rgba(212,176,106,${0.04 + lit * 0.14})`;
         cx.lineWidth = 1; cx.stroke();
       }
       if (go >= 1.3) { finished = true; setPhase('done'); return; }

@@ -10,6 +10,8 @@ import Projects from './components/Projects.jsx';
 import Training from './components/Training.jsx';
 import Contact from './components/Contact.jsx';
 
+const TICKER = ['Embedded systems', 'VLSI design', 'Digital logic', 'Verilog HDL', 'Microcontrollers', 'Circuit analysis', 'Hardware', 'Signals & systems'];
+
 export default function App() {
   const { active, progress } = useScrollState();
   const resume = useResumeAvailable();
@@ -21,20 +23,24 @@ export default function App() {
       <Field />
       <Navbar active={active} progress={progress} />
       <main>
-        <div className="wrap">
-          <Hero resume={resume} />
-          <About />
-          <Arsenal />
-          <Projects />
-          <Training />
-          <Contact resume={resume} />
+        <Hero resume={resume} />
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">{[...TICKER, ...TICKER].map((t, i) => <span key={i}>{t}</span>)}</div>
         </div>
+        <About />
+        <Arsenal />
+        <Projects />
+        <Training />
+        <Contact resume={resume} />
       </main>
       <footer>
-        <div className="wrap foot">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Nano build · Engineered from scratch</span>
-          <a href="#home">Back to top ↑</a>
+        <div className="wrap">
+          <p className="wordmark" aria-hidden="true">Yashwanth Sanjai</p>
+          <div className="foot">
+            <span>© {new Date().getFullYear()} {profile.name}</span>
+            <span>Designed &amp; engineered from scratch</span>
+            <a href="#home">Back to top ↑</a>
+          </div>
         </div>
       </footer>
     </>

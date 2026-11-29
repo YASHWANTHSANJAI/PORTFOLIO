@@ -25,7 +25,7 @@ export default function Field() {
     const spawn = p => {
       p.x = Math.random() * W; p.y = Math.random() * H;
       p.vx = 0; p.vy = 0; p.life = 200 + Math.random() * 400;
-      p.red = Math.random() < 0.28; p.s = 0.6 + Math.random() * 1.2;
+      p.red = Math.random() < 0.18; p.s = 0.6 + Math.random() * 1.2;
       return p;
     };
 
@@ -34,7 +34,7 @@ export default function Field() {
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * r; cv.height = H * r; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
       cx.setTransform(r, 0, 0, r, 0, 0);
-      const n = Math.max(70, Math.min(230, Math.floor((W * H) / 8500)));
+      const n = Math.max(50, Math.min(160, Math.floor((W * H) / 11000)));
       parts = Array.from({ length: n }, () => spawn({}));
     };
 
@@ -68,7 +68,7 @@ export default function Field() {
         p.x += p.vx; p.y += p.vy; p.life--;
         if (p.life < 0 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) { spawn(p); continue; }
         const sp = Math.min(Math.hypot(p.vx, p.vy), 4);
-        cx.strokeStyle = p.red ? `rgba(255,74,90,${0.18 + sp * 0.1})` : `rgba(242,193,78,${0.16 + sp * 0.1})`;
+        cx.strokeStyle = p.red ? `rgba(200,36,60,${0.12 + sp * 0.08})` : `rgba(212,176,106,${0.08 + sp * 0.07})`;
         cx.lineWidth = p.s;
         cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(p.x, p.y); cx.stroke();
       }
@@ -76,7 +76,7 @@ export default function Field() {
         const w = waves[i];
         w.r += 7; w.l -= 0.02;
         if (w.l <= 0) { waves.splice(i, 1); continue; }
-        cx.strokeStyle = `rgba(242,193,78,${w.l * 0.35})`; cx.lineWidth = 1.2;
+        cx.strokeStyle = `rgba(212,176,106,${w.l * 0.25})`; cx.lineWidth = 1.2;
         cx.beginPath(); cx.arc(w.x, w.y, w.r, 0, 6.283); cx.stroke();
       }
       cx.globalCompositeOperation = 'source-over';
@@ -92,7 +92,7 @@ export default function Field() {
         const v = Math.min(Math.hypot(blob.vx, blob.vy), 40);
         const ang = Math.atan2(blob.vy, blob.vx) * 57.2958;
         const st = v / 40 * 0.45;
-        cur.style.transform = `translate(${blob.x}px,${blob.y}px) rotate(${ang}deg) scale(${1 + st},${1 - st * 0.7})`;
+        cur.style.transform = `translate(${blob.x}px,${blob.y}px) rotate(${ang}deg) scale(${1 + st * 0.6},${1 - st * 0.4})`;
       }
       raf = requestAnimationFrame(loop);
     };
@@ -108,7 +108,7 @@ export default function Field() {
       root.style.setProperty('--px', `${ptr.x}px`); root.style.setProperty('--py', `${ptr.y}px`);
       const t = e.target instanceof Element ? e.target : null;
       cur.classList.toggle('lock', !!t?.closest('a, button, input, select, textarea, .chip-s, .tag, label'));
-      const m = t?.closest('.btn, .d-link, .brand');
+      const m = t?.closest('.btn, .nav-cta, .copy-btn');
       if (m !== magnet) releaseMagnet();
       if (m && !reduced) {
         magnet = m;
