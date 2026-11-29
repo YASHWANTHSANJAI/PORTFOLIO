@@ -5,17 +5,16 @@ import SectionHead from './SectionHead.jsx';
 export default function Training() {
   return (
     <section id="learning">
-      <svg className="mystic" viewBox="0 0 360 360" aria-hidden="true">
-        <g className="m1" fill="none" stroke="#ffb547" strokeWidth="1">
-          <circle cx="180" cy="180" r="170" strokeDasharray="2 6" /><circle cx="180" cy="180" r="150" />
-          <path d="M180 30 L310 255 L50 255 Z" /><path d="M180 330 L50 105 L310 105 Z" />
-        </g>
-        <g className="m2" fill="none" stroke="#ffb547" strokeWidth="1">
-          <circle cx="180" cy="180" r="110" strokeDasharray="10 6" />
-          <rect x="102" y="102" width="156" height="156" />
-          <rect x="102" y="102" width="156" height="156" transform="rotate(45 180 180)" />
-          <circle cx="180" cy="180" r="60" />
-        </g>
+      <svg className="lattice" viewBox="0 0 360 360" aria-hidden="true">
+        <defs>
+          <pattern id="hexp" width="24" height="41.6" patternUnits="userSpaceOnUse">
+            <path d="M12 27.7L0 20.8V6.9L12 0l12 6.9v13.9L12 27.7zm0 0v13.9" fill="none" stroke="#f2c14e" strokeOpacity=".35" />
+          </pattern>
+          <radialGradient id="hexm"><stop offset=".2" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+          <mask id="hexmask"><circle cx="180" cy="180" r="180" fill="url(#hexm)" /></mask>
+        </defs>
+        <rect width="360" height="360" fill="url(#hexp)" mask="url(#hexmask)" />
+        <circle cx="180" cy="180" r="120" fill="none" stroke="#d61f30" strokeOpacity=".35" strokeDasharray="4 10" />
       </svg>
       <SectionHead index="04 // Training arc" title="Current" outline="learning"
         note="Every hero has a training arc. These are the ten things I’m actively learning right now, alongside my degree." />

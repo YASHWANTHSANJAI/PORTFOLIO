@@ -17,8 +17,8 @@ function Viz({ type }) {
     return (
       <div className="viz ir" aria-hidden="true">
         <svg viewBox="0 0 92 92">
-          <rect x="14" y="36" width="14" height="20" fill="none" stroke="#5fd4ff" strokeWidth="1.6" />
-          <circle cx="21" cy="46" r="3" fill="#ff3b4e" />
+          <rect x="14" y="36" width="14" height="20" fill="none" stroke="#f2c14e" strokeWidth="1.6" />
+          <circle cx="21" cy="46" r="3" fill="#ff4a5a" />
           <path className="w" d="M36 34q8 12 0 24" />
           <path className="w w2" d="M46 28q12 18 0 36" />
           <path className="w w3" d="M56 22q16 24 0 48" />
@@ -30,9 +30,9 @@ function Viz({ type }) {
   return (
     <div className="viz shield" aria-hidden="true">
       <svg viewBox="0 0 92 92">
-        <path d="M46 14l24 9v18c0 16-10 28-24 35-14-7-24-19-24-35V23z" fill="rgba(95,212,255,.08)" stroke="#5fd4ff" strokeWidth="1.6" />
-        <path className="chk" d="M35 46l8 8 15-16" fill="none" stroke="#7dffb2" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <rect className="scan" x="22" y="18" width="48" height="2" fill="#b5f0ff" opacity=".7" />
+        <path d="M46 14l24 9v18c0 16-10 28-24 35-14-7-24-19-24-35V23z" fill="rgba(214,31,48,.14)" stroke="#f2c14e" strokeWidth="1.6" />
+        <path className="chk" d="M35 46l8 8 15-16" fill="none" stroke="#ffe3a3" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <rect className="scan" x="22" y="18" width="48" height="2" fill="#ffe3a3" opacity=".7" />
       </svg>
     </div>
   );
@@ -41,7 +41,7 @@ function Viz({ type }) {
 export default function Projects() {
   return (
     <section id="projects">
-      <SectionHead index="03 // Suit diagnostics" title="Things" outline="I’ve built"
+      <SectionHead index="03 // Deployed builds" title="Things" outline="I’ve built"
         note="Each project is a module in the suit — from embedded hardware that keeps people safe to software that protects them." />
       <div className="diag-grid">
         {projects.map(p => (

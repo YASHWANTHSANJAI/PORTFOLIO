@@ -22,11 +22,11 @@ export default function About() {
           <div className="about-copy">{about.map((p, i) => <p key={i}>{p}</p>)}</div>
         </Panel>
         <Panel as="aside" aria-label="Profile details">
-          <div className="file-bar"><span>System readout</span><span><b>● Live</b></span></div>
+          <div className="file-bar"><span>System readout</span><span><b>● Synced</b></span></div>
           <div className="readouts">
             {facts.map(f => (
               <div className="ro-row" key={f.label}>
-                <svg viewBox="0 0 24 24">{ICONS[f.icon]}</svg>
+                <span className="ic"><svg viewBox="0 0 24 24">{ICONS[f.icon]}</svg></span>
                 <small>{f.label}</small>
                 {f.languages ? (
                   <div className="langs">

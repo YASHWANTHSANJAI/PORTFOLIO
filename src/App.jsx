@@ -33,7 +33,7 @@ export default function App() {
       <footer>
         <div className="wrap foot">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Mark I · Engineered from scratch</span>
+          <span>Nano build · Engineered from scratch</span>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>

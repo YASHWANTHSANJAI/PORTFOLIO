@@ -25,7 +25,7 @@ export function useScrollState() {
   return state;
 }
 
-/** Fades + scan-sweeps every .reveal element as it enters the viewport. */
+/** Nano-assembles every .reveal element as it enters the viewport. */
 export function useReveal() {
   useEffect(() => {
     const els = [...document.querySelectorAll('.reveal')];
@@ -39,7 +39,7 @@ export function useReveal() {
       }),
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
-    els.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+    els.forEach((el, i) => { el.style.setProperty('--d', `${(i % 3) * 90}ms`); io.observe(el); });
     return () => io.disconnect();
   }, []);
 }

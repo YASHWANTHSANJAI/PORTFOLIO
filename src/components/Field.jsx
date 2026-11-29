@@ -2,100 +2,125 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../hooks.js';
 
 /**
- * Full-screen background: drifting circuit nodes, pointer links and sparks,
- * plus the targeting-reticle cursor (desktop only).
+ * Full-screen nano field: red & gold particles streaming along a slow
+ * flow field. They swirl toward the pointer and scatter on click.
+ * Also drives the liquid-droplet cursor and magnetic buttons (desktop).
  */
 export default function Field() {
   const canvasRef = useRef(null);
   const curRef = useRef(null);
   const dotRef = useRef(null);
-  const xyRef = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
     const reduced = prefersReducedMotion();
     const fine = window.matchMedia('(pointer: fine)').matches;
     const cv = canvasRef.current, cx = cv.getContext('2d');
-    const cur = curRef.current, dot = dotRef.current, xy = xyRef.current;
-    let W = 0, H = 0, nodes = [], sparks = [], raf = 0, rxp = -100, ryp = -100;
+    const cur = curRef.current, dot = dotRef.current;
+    let W = 0, H = 0, parts = [], waves = [], raf = 0;
     const ptr = { x: -999, y: -999, on: false };
+    const blob = { x: -100, y: -100, vx: 0, vy: 0 };
+    let magnet = null;
+
+    const spawn = p => {
+      p.x = Math.random() * W; p.y = Math.random() * H;
+      p.vx = 0; p.vy = 0; p.life = 200 + Math.random() * 400;
+      p.red = Math.random() < 0.28; p.s = 0.6 + Math.random() * 1.2;
+      return p;
+    };
 
     const resize = () => {
       const r = Math.min(window.devicePixelRatio || 1, 1.6);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * r; cv.height = H * r; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
       cx.setTransform(r, 0, 0, r, 0, 0);
-      const n = Math.max(24, Math.min(64, Math.floor((W * H) / 24000)));
-      nodes = Array.from({ length: n }, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, p: Math.random() * 6.28,
-      }));
+      const n = Math.max(70, Math.min(230, Math.floor((W * H) / 8500)));
+      parts = Array.from({ length: n }, () => spawn({}));
     };
 
-    const draw = t => {
-      cx.clearRect(0, 0, W, H);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (!reduced) {
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < 0 || a.x > W) a.vx *= -1;
-          if (a.y < 0 || a.y > H) a.vy *= -1;
-        }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            cx.strokeStyle = `rgba(95,212,255,${(1 - d / 130) * 0.1})`; cx.lineWidth = 0.6;
-            cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+    const angleAt = (x, y, t) =>
+      (Math.sin(x * 0.0021 + t * 0.00011) + Math.cos(y * 0.0024 - t * 0.00009) + Math.sin((x + y) * 0.0011 + t * 0.00007)) * 1.15;
+
+    const step = t => {
+      // fade previous frame -> liquid trails, keeps canvas transparent
+      cx.globalCompositeOperation = 'destination-out';
+      cx.fillStyle = 'rgba(0,0,0,0.14)';
+      cx.fillRect(0, 0, W, H);
+      cx.globalCompositeOperation = 'lighter';
+
+      for (const p of parts) {
+        const a = angleAt(p.x, p.y, t);
+        p.vx += Math.cos(a) * 0.045 * p.s; p.vy += Math.sin(a) * 0.045 * p.s;
+        if (ptr.on) {
+          const dx = ptr.x - p.x, dy = ptr.y - p.y, d2 = dx * dx + dy * dy;
+          if (d2 < 180 * 180 && d2 > 1) {
+            const d = Math.sqrt(d2), f = (1 - d / 180);
+            p.vx += (dx / d) * f * 0.09 + (-dy / d) * f * 0.16;   // pull + swirl
+            p.vy += (dy / d) * f * 0.09 + (dx / d) * f * 0.16;
           }
         }
-        const pd = Math.hypot(a.x - ptr.x, a.y - ptr.y);
-        if (ptr.on && pd < 200) {
-          cx.strokeStyle = `rgba(95,212,255,${(1 - pd / 200) * 0.32})`; cx.lineWidth = 0.8;
-          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(ptr.x, ptr.y); cx.stroke();
+        for (const w of waves) {
+          const dx = p.x - w.x, dy = p.y - w.y, d = Math.hypot(dx, dy) || 1;
+          if (Math.abs(d - w.r) < 26) { p.vx += (dx / d) * 1.4 * w.l; p.vy += (dy / d) * 1.4 * w.l; }
         }
-        const pulse = 0.5 + 0.5 * Math.sin(t * 0.0009 + a.p);
-        cx.fillStyle = `rgba(150,225,255,${0.2 + pulse * 0.4})`;
-        cx.beginPath(); cx.arc(a.x, a.y, 1 + pulse * 0.8, 0, 6.28); cx.fill();
+        p.vx *= 0.94; p.vy *= 0.94;
+        const ox = p.x, oy = p.y;
+        p.x += p.vx; p.y += p.vy; p.life--;
+        if (p.life < 0 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) { spawn(p); continue; }
+        const sp = Math.min(Math.hypot(p.vx, p.vy), 4);
+        cx.strokeStyle = p.red ? `rgba(255,74,90,${0.18 + sp * 0.1})` : `rgba(242,193,78,${0.16 + sp * 0.1})`;
+        cx.lineWidth = p.s;
+        cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(p.x, p.y); cx.stroke();
       }
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.vx *= 0.95; s.vy *= 0.95; s.l -= 0.03;
-        if (s.l <= 0) { sparks.splice(i, 1); continue; }
-        cx.fillStyle = s.red ? `rgba(255,80,95,${s.l * 0.8})` : `rgba(181,240,255,${s.l * 0.9})`;
-        cx.fillRect(s.x, s.y, s.z, s.z);
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const w = waves[i];
+        w.r += 7; w.l -= 0.02;
+        if (w.l <= 0) { waves.splice(i, 1); continue; }
+        cx.strokeStyle = `rgba(242,193,78,${w.l * 0.35})`; cx.lineWidth = 1.2;
+        cx.beginPath(); cx.arc(w.x, w.y, w.r, 0, 6.283); cx.stroke();
       }
+      cx.globalCompositeOperation = 'source-over';
     };
 
-    const loop = now => {
-      draw(now);
-      if (fine) {
-        rxp += (ptr.x - rxp) * 0.22; ryp += (ptr.y - ryp) * 0.22;
-        cur.style.transform = `translate(${rxp}px,${ryp}px)`;
+    const loop = t => {
+      if (!reduced) step(t);
+      if (fine && ptr.on) {
+        // spring-follow droplet, stretched along its velocity
+        blob.vx += (ptr.x - blob.x) * 0.16; blob.vy += (ptr.y - blob.y) * 0.16;
+        blob.vx *= 0.62; blob.vy *= 0.62;
+        blob.x += blob.vx; blob.y += blob.vy;
+        const v = Math.min(Math.hypot(blob.vx, blob.vy), 40);
+        const ang = Math.atan2(blob.vy, blob.vx) * 57.2958;
+        const st = v / 40 * 0.45;
+        cur.style.transform = `translate(${blob.x}px,${blob.y}px) rotate(${ang}deg) scale(${1 + st},${1 - st * 0.7})`;
       }
       raf = requestAnimationFrame(loop);
     };
 
+    const releaseMagnet = () => { if (magnet) { magnet.style.transform = ''; magnet = null; } };
+
     const onMove = e => {
       if (e.pointerType === 'touch') return;
-      if (!ptr.on) { rxp = e.clientX; ryp = e.clientY; }
+      if (!ptr.on) { blob.x = e.clientX; blob.y = e.clientY; }
       ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
       cur.classList.add('live'); dot.classList.add('live');
       dot.style.transform = `translate(${ptr.x}px,${ptr.y}px)`;
       root.style.setProperty('--px', `${ptr.x}px`); root.style.setProperty('--py', `${ptr.y}px`);
-      xy.textContent = `X ${String(Math.round(ptr.x)).padStart(4, '0')} · Y ${String(Math.round(ptr.y)).padStart(4, '0')}`;
-      if (!reduced && Math.random() < 0.5) {
-        sparks.push({ x: ptr.x, y: ptr.y, vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.6, l: 0.8, z: Math.random() * 1.8 + 0.6, red: Math.random() < 0.12 });
+      const t = e.target instanceof Element ? e.target : null;
+      cur.classList.toggle('lock', !!t?.closest('a, button, input, select, textarea, .chip-s, .tag, label'));
+      const m = t?.closest('.btn, .d-link, .brand');
+      if (m !== magnet) releaseMagnet();
+      if (m && !reduced) {
+        magnet = m;
+        const b = m.getBoundingClientRect();
+        const dx = (ptr.x - (b.left + b.width / 2)) * 0.22, dy = (ptr.y - (b.top + b.height / 2)) * 0.3;
+        m.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
       }
-      if (sparks.length > 90) sparks.shift();
-      cur.classList.toggle('lock', !!e.target.closest('a, button, input, select, textarea, .chip-s, .tag, label'));
     };
-    const onLeave = () => { ptr.on = false; cur.classList.remove('live'); dot.classList.remove('live'); };
-    const onDown = () => {
+    const onLeave = () => { ptr.on = false; cur.classList.remove('live'); dot.classList.remove('live'); releaseMagnet(); };
+    const onDown = e => {
       cur.classList.add('press');
-      if (!reduced) for (let i = 0; i < 14; i++) {
-        const a = (i / 14) * 6.28;
-        sparks.push({ x: ptr.x, y: ptr.y, vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, l: 1, z: 1.6, red: i % 4 === 0 });
-      }
+      if (!reduced) waves.push({ x: e.clientX, y: e.clientY, r: 4, l: 1 });
     };
     const onUp = () => cur.classList.remove('press');
 
@@ -124,18 +149,7 @@ export default function Field() {
   return (
     <>
       <canvas id="field" ref={canvasRef} aria-hidden="true" />
-      <div className="cur" ref={curRef} aria-hidden="true">
-        <svg viewBox="0 0 46 46">
-          <g className="spin" fill="none" stroke="#5fd4ff">
-            <circle cx="23" cy="23" r="15" strokeWidth="1.2" strokeDasharray="6 5" opacity=".9" />
-            <path d="M23 2v6M23 38v6M2 23h6M38 23h6" strokeWidth="1.4" />
-          </g>
-          <g className="brk" fill="none" stroke="#ff3b4e" strokeWidth="1.4">
-            <path d="M6 13V6h7M33 6h7v7M40 33v7h-7M13 40H6v-7" />
-          </g>
-        </svg>
-        <span className="cur-xy" ref={xyRef}>X 0000 · Y 0000</span>
-      </div>
+      <div className="cur" ref={curRef} aria-hidden="true"><i /></div>
       <div className="cur-dot" ref={dotRef} aria-hidden="true" />
     </>
   );

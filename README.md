@@ -2,7 +2,7 @@
 
 Personal portfolio of **Yashwanth Sanjai S**, B.Tech Electronics & Communication Engineering student (Class of 2029) focused on embedded systems, VLSI and hardware.
 
-Built with **React + Vite** and deployed on **Vercel**. Stark-lab HUD design: arc-reactor hero, holographic skill ring, project "suit diagnostics" and a targeting-reticle cursor.
+Built with **React + Vite** and deployed on **Vercel**. Nanotech red & gold design: a particle core that morphs between forms, a flowing nano-particle background, liquid cursor and buttons, and plates that assemble as you scroll.
 
 ## Run locally
 
