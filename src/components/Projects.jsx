@@ -115,14 +115,88 @@ function ScamShieldScene() {
   );
 }
 
-const SCENES = { radar: BlindGuardScene, ir: SwachhFlushScene, wave: OptimusScene, shield: ScamShieldScene };
+function BookCycleScene() {
+  const chips = [['DONATE', 70], ['EXCHANGE', 190], ['SELL', 310]];
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <circle className="sc-dim" cx="240" cy="150" r="104" />
+      <g className="bc-orbit">
+        <circle cx="240" cy="150" r="104" fill="none" stroke="rgba(212,176,106,.55)" strokeWidth="1.4" strokeDasharray="60 120 14 120" />
+        <path d="M344 150l-7-7m7 7l-7 7" stroke="#d4b06a" strokeWidth="2" strokeLinecap="round" fill="none" />
+        <path d="M136 150l7 7m-7-7l7-7" stroke="#e0344c" strokeWidth="2" strokeLinecap="round" fill="none" />
+      </g>
+      <g className="bc-book">
+        <rect className="sc-line" x="196" y="104" width="88" height="92" rx="6" />
+        <path className="sc-line" d="M214 104v92" />
+        <path className="sc-dim" d="M228 128h42M228 144h42M228 160h28" />
+        <rect x="196" y="104" width="18" height="92" rx="6" fill="rgba(181,23,47,.35)" />
+      </g>
+      <g className="bc-tag">
+        <rect x="300" y="86" width="104" height="30" rx="8" fill="rgba(212,176,106,.1)" stroke="rgba(212,176,106,.5)" />
+        <text x="352" y="106" textAnchor="middle" className="sc-txt" style={{ fill: '#ecd6a4' }}>COND · GOOD</text>
+      </g>
+      {chips.map(([t, x], i) => (
+        <g className="bc-chip" key={t} style={{ '--sd': `${i * 2}s` }}>
+          <rect x={x} y="290" width="100" height="34" rx="17" strokeWidth="1.2" />
+          <text x={x + 50} y="311" textAnchor="middle" className="sc-txt">{t}</text>
+        </g>
+      ))}
+      <path className="sc-dim" d="M60 354H420" strokeDasharray="3 7" />
+      <g className="bc-parcel">
+        <rect x="52" y="342" width="22" height="20" rx="3" fill="rgba(212,176,106,.18)" stroke="#d4b06a" />
+        <path d="M52 350h22M63 342v20" stroke="#d4b06a" strokeWidth="1" />
+      </g>
+      <text x="240" y="386" textAnchor="middle" className="sc-txt">OWNER SETS PRICE · SHIPPED BY PARCEL</text>
+    </svg>
+  );
+}
+
+function SeniorConnectScene() {
+  const t = { fontFamily: 'Inter, sans-serif', fontSize: 13, letterSpacing: 0 };
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <path className="sc-dim" d="M96 70H384" strokeDasharray="4 8" />
+      <circle className="sc-dim" cx="84" cy="70" r="16" /><circle className="sc-gold" cx="84" cy="70" r="5" />
+      <circle className="sc-dim" cx="396" cy="70" r="16" /><circle className="sc-red" cx="396" cy="70" r="5" />
+      <circle className="cn-pulse" cx="96" cy="70" r="4" />
+      <circle className="cn-pulse d2" cx="96" cy="70" r="4" />
+      <text x="84" y="104" textAnchor="middle" className="sc-txt">JUNIOR</text>
+      <text x="396" y="104" textAnchor="middle" className="sc-txt">SENIOR</text>
+      <g className="cn-q">
+        <rect x="40" y="128" width="270" height="56" rx="14" fill="rgba(236,235,231,.06)" stroke="rgba(255,255,255,.16)" />
+        <text x="58" y="150" className="sc-txt">DOUBT · ECE · YEAR 1</text>
+        <text x="58" y="171" style={{ ...t, fill: '#ecebe7' }}>How do I start learning Verilog?</text>
+      </g>
+      <g className="cn-a">
+        <rect x="150" y="204" width="290" height="74" rx="14" fill="rgba(181,23,47,.14)" stroke="rgba(224,52,76,.55)" />
+        <text x="168" y="226" className="sc-txt" style={{ fill: '#ecd6a4' }}>SENIOR · YEAR 3</text>
+        <text x="168" y="248" style={{ ...t, fill: '#ecebe7' }}>Start with gates, then write a</text>
+        <text x="168" y="266" style={{ ...t, fill: '#ecebe7' }}>counter and simulate it.</text>
+        <g className="cn-best"><rect x="342" y="212" width="90" height="20" rx="10" fill="rgba(212,176,106,.2)" stroke="#d4b06a" />
+          <text x="387" y="226" textAnchor="middle" className="sc-txt" style={{ fill: '#ecd6a4', fontSize: 9.5 }}>✓ BEST ANSWER</text></g>
+      </g>
+      <g className="cn-vote">
+        <path d="M60 322l10-14 10 14z" fill="#d4b06a" />
+        <text x="90" y="321" className="sc-txt" style={{ fill: '#ecd6a4' }}>UPVOTED</text>
+      </g>
+      <g className="cn-slot">
+        <rect x="236" y="300" width="204" height="40" rx="12" fill="rgba(212,176,106,.1)" stroke="rgba(212,176,106,.5)" />
+        <text x="256" y="325" className="sc-txt" style={{ fill: '#ecd6a4' }}>CALL SLOT · 6:30 PM</text>
+        <circle cx="420" cy="320" r="5" className="sc-gold" />
+      </g>
+      <text x="240" y="376" textAnchor="middle" className="sc-txt">ANONYMOUS DOUBTS · BADGES · LEADERBOARD</text>
+    </svg>
+  );
+}
+
+const SCENES = { radar: BlindGuardScene, ir: SwachhFlushScene, wave: OptimusScene, shield: ScamShieldScene, book: BookCycleScene, connect: SeniorConnectScene };
 
 export default function Projects() {
   return (
     <section id="projects">
       <div className="wrap">
         <SectionHead num="03" label="Projects" title={['Things', <><em>I’ve built</em></>]}
-          note="From embedded hardware that keeps people safe to software that protects them." />
+          note="From embedded hardware that keeps people safe to software that protects, connects and helps them." />
         <div className="cases">
           {projects.map((p, i) => {
             const Scene = SCENES[p.viz];
@@ -145,9 +219,12 @@ export default function Projects() {
                   </dl>
                   <div className="case-foot">
                     <div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
-                    {p.link
-                      ? <a className="d-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
-                      : <span className="d-link muted">Hardware build</span>}
+                    <div className="d-links">
+                      {p.live && <a className="d-link" href={p.live} target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>}
+                      {p.link
+                        ? <a className="d-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        : <span className="d-link muted">Hardware build</span>}
+                    </div>
                   </div>
                 </div>
               </article>

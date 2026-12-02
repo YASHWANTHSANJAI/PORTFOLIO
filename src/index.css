@@ -297,6 +297,35 @@ h1 span { display: block; background: linear-gradient(100deg, #f1dcab 0%, #d4b06
 .ss-link { animation: sslink 6s infinite; }
 @keyframes sslink { 0%, 46%, 100% { fill: #a3a29d; } 52%, 92% { fill: #e0344c; } }
 
+/* BookCycle */
+.bc-orbit { transform-box: view-box; transform-origin: 240px 150px; animation: bcspin 14s linear infinite; }
+@keyframes bcspin { to { transform: rotate(360deg); } }
+.bc-book { transform-box: fill-box; transform-origin: center; animation: bcbook 6s var(--ease) infinite; }
+@keyframes bcbook { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+.bc-tag { opacity: 0; animation: bctag 6s infinite; }
+@keyframes bctag { 0%, 20% { opacity: 0; transform: translateY(8px); } 28%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+.bc-chip rect { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.2); animation: bcchip 6s infinite; animation-delay: var(--sd); }
+.bc-chip text { animation: bcchiptxt 6s infinite; animation-delay: var(--sd); }
+@keyframes bcchip { 0%, 30%, 100% { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.2); } 4%, 26% { fill: rgba(181,23,47,.5); stroke: #e0344c; } }
+@keyframes bcchiptxt { 0%, 30%, 100% { fill: #67666b; } 4%, 26% { fill: #ecd6a4; } }
+.bc-parcel { animation: bcpar 6s var(--ease) infinite; }
+@keyframes bcpar { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 80% { transform: translateX(330px); opacity: 1; } 92%, 100% { transform: translateX(330px); opacity: 0; } }
+/* SeniorConnect */
+.cn-pulse { fill: #e0344c; animation: cnpulse 4s var(--ease) infinite; }
+.cn-pulse.d2 { fill: #d4b06a; animation-delay: 2s; }
+@keyframes cnpulse { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { transform: translateX(288px); opacity: 1; } 100% { transform: translateX(288px); opacity: 0; } }
+.cn-q { opacity: 0; animation: cnq 9s infinite; }
+.cn-a { opacity: 0; animation: cna 9s infinite; }
+.cn-best { opacity: 0; animation: cnbest 9s infinite; }
+.cn-vote { opacity: 0; animation: cnvote 9s infinite; }
+.cn-slot { opacity: 0; animation: cnslot 9s infinite; }
+@keyframes cnq { 0%, 4% { opacity: 0; transform: translateY(8px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes cna { 0%, 24% { opacity: 0; transform: translateY(8px); } 31%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes cnbest { 0%, 46% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes cnvote { 0%, 52% { opacity: 0; transform: translateY(8px); } 58%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes cnslot { 0%, 66% { opacity: 0; transform: translateY(8px); } 73%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.d-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
 /* ── Training: filterable list ─────────────────────────────── */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .filter { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); font: 500 13px var(--sans); cursor: pointer; transition: color .3s, background .3s, border-color .3s; }

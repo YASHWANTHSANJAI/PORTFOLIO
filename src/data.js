@@ -8,7 +8,7 @@ export const profile = {
   email: 'yashwanth7860@gmail.com',
   github: 'https://github.com/YASHWANTHSANJAI',
   githubUser: 'YASHWANTHSANJAI',
-  linkedin: 'https://www.linkedin.com/in/yashwanth-sanjai-s-0824b6391',
+  linkedin: 'https://www.linkedin.com/in/yashwanth-sanjai-ece',
   intro:
     'I’m Yashwanth Sanjai S, a B.Tech Electronics and Communication Engineering student at Kalasalingam Academy of Research and Education. I’m drawn to the hardware underneath everything — embedded systems, VLSI and the circuits that quietly run the modern world.',
 };
@@ -55,7 +55,8 @@ export const modules = [
     tags: ['First-principles thinking', 'Logical reasoning', 'Analytical thinking', 'Breaking problems down', 'Attention to detail', 'Team collaboration', 'Clear communication', 'Continuous learning'] },
 ];
 
-// viz: 'radar' | 'ir' | 'wave' | 'shield'   ·   link: null shows the "Embedded system" badge
+// viz: 'radar' | 'ir' | 'wave' | 'shield' | 'book' | 'connect'
+// link = GitHub repo (null shows the "Hardware build" badge)  ·  live = optional deployed website
 export const projects = [
   {
     viz: 'radar', code: 'MOD-01 // PROXIMITY RADAR', name: 'BlindGuard', sub: 'Vehicle proximity alert system', status: 'Operational · Hardware',
@@ -93,6 +94,24 @@ export const projects = [
     ],
     // TODO: replace with the exact ScamShield repo link
     tags: ['Python', 'Social impact', 'Accessibility'], link: 'https://github.com/YASHWANTHSANJAI?tab=repositories',
+  },
+  {
+    viz: 'book', code: 'MOD-05 // KNOWLEDGE EXCHANGE', name: 'BookCycle', sub: 'Used-textbook donate, exchange & sell app', status: 'Deployed · GitHub',
+    points: [
+      ['The problem', 'New textbooks are expensive, and many students can’t afford them — while good used books sit unused on other students’ shelves.'],
+      ['What it does', 'Lets students donate, exchange or sell used textbooks. Listings can be filtered by school or college, show the exact condition of the book, and the owner sets the price.'],
+      ['How it works', 'A buyer sends a request for a book, the owner accepts it and ships the book by parcel — so books keep moving from students who are done with them to students who need them.'],
+    ],
+    tags: ['App', 'Social impact', 'Education'], link: 'https://github.com/YASHWANTHSANJAI/BookCycle',
+  },
+  {
+    viz: 'connect', code: 'MOD-06 // MENTORSHIP NETWORK', name: 'SeniorConnect', sub: 'College mentorship board for juniors & seniors', status: 'Live · Vercel',
+    points: [
+      ['The problem', 'First-year students often have doubts they’re too shy or unsure to ask, while seniors who have already been through it are happy to help but have no easy place to do it.'],
+      ['What it does', 'Juniors post doubts (even anonymously) and seniors answer or offer a call. Answers can be upvoted and marked as the best answer, calls can be booked in slots, and helpful seniors earn badges and climb a leaderboard. Everything filters by department and year.'],
+      ['Built with', 'Firebase Authentication and Firestore for sign-in and live data, deployed on Vercel.'],
+    ],
+    tags: ['Firebase', 'Web app', 'Community'], link: 'https://github.com/YASHWANTHSANJAI/SeniorConnect', live: 'https://senior-connect-sigma.vercel.app',
   },
 ];
 
