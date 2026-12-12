@@ -55,7 +55,7 @@ export const modules = [
     tags: ['First-principles thinking', 'Logical reasoning', 'Analytical thinking', 'Breaking problems down', 'Attention to detail', 'Team collaboration', 'Clear communication', 'Continuous learning'] },
 ];
 
-// viz: 'radar' | 'ir' | 'wave' | 'shield' | 'book' | 'connect'
+// viz: 'radar' | 'ir' | 'wave' | 'shield' | 'book' | 'connect' | 'vault' | 'fix'
 // link = GitHub repo (null shows the "Hardware build" badge)  ·  live = optional deployed website
 export const projects = [
   {
@@ -92,8 +92,7 @@ export const projects = [
       ['What it does', 'They read out or paste the suspicious message, and ScamShield replies by voice with a clear verdict and what to do next.'],
       ['Design rule', 'Cautious by default: a scam message must never be marked safe. Built on Optimus’s speech-to-text and text-to-speech engine.'],
     ],
-    // TODO: replace with the exact ScamShield repo link
-    tags: ['Python', 'Social impact', 'Accessibility'], link: 'https://github.com/YASHWANTHSANJAI?tab=repositories',
+    tags: ['Python', 'Social impact', 'Accessibility'], link: 'https://github.com/YASHWANTHSANJAI/ScamShield',
   },
   {
     viz: 'book', code: 'MOD-05 // KNOWLEDGE EXCHANGE', name: 'BookCycle', sub: 'Used-textbook donate, exchange & sell app', status: 'Deployed · GitHub',
@@ -112,6 +111,24 @@ export const projects = [
       ['Built with', 'Firebase Authentication and Firestore for sign-in and live data, deployed on Vercel.'],
     ],
     tags: ['Firebase', 'Web app', 'Community'], link: 'https://github.com/YASHWANTHSANJAI/SeniorConnect', live: 'https://senior-connect-sigma.vercel.app',
+  },
+  {
+    viz: 'vault', code: 'MOD-07 // ACADEMIC LIBRARY', name: 'NoteVault', sub: 'College notes and question-paper library with an AI tutor', status: 'Published · GitHub',
+    points: [
+      ['The problem', 'Good notes get scattered across WhatsApp groups and are lost every year, and a photo of faint handwriting is hard to read, search or study from.'],
+      ['What it does', 'Keeps notes and previous-year question papers in one library organised by college, department, semester and subject. It reads uploaded pages so handwriting becomes searchable, explains the hard parts, and helps students pick what to study.'],
+      ['How it works', 'Tesseract OCR reads pages on the device, and a Gemini-powered tutor explains notes in English, Tamil, Hindi, Telugu or Malayalam. Unreadable words are marked [unclear] instead of guessed. Exam Lab finds topics that repeat across past papers. Firebase handles sign-in and data.'],
+    ],
+    tags: ['React', 'Firebase', 'OCR', 'AI tutor'], link: 'https://github.com/YASHWANTHSANJAI/NoteVault',
+  },
+  {
+    viz: 'fix', code: 'MOD-08 // CAMPUS ACCOUNTABILITY', name: 'CampusFix', sub: 'Hostel and campus complaint tracker', status: 'Demo · GitHub',
+    points: [
+      ['The problem', 'Hostel complaints get lost in registers, so a broken fan or a leaking tap can stay unfixed for weeks and nobody can see how long it has been waiting.'],
+      ['What it does', 'Students report a problem with a photo and room number. Maintenance staff and wardens update the status, and everyone sees a public days-pending count that turns red once a complaint is overdue.'],
+      ['How it works', 'Role-based logins give students, staff and wardens their own interactive dashboards. Similar open complaints are suggested before a duplicate is filed, and the whole app is keyboard-first with a command palette and remappable shortcuts. Demo mode runs with no setup; Firebase Auth and Firestore are built in.'],
+    ],
+    tags: ['React', 'Firebase', 'Dashboards', 'Social impact'], link: 'https://github.com/YASHWANTHSANJAI/CampusFix',
   },
 ];
 

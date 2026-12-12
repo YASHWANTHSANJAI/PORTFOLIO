@@ -189,7 +189,85 @@ function SeniorConnectScene() {
   );
 }
 
-const SCENES = { radar: BlindGuardScene, ir: SwachhFlushScene, wave: OptimusScene, shield: ScamShieldScene, book: BookCycleScene, connect: SeniorConnectScene };
+function NoteVaultScene() {
+  const t = { fontFamily: 'Inter, sans-serif', fontSize: 12.5, letterSpacing: 0 };
+  const lines = [
+    [100, 8], [122, 6], [148, 8], [170, 5], [194, 7], [216, 4], [238, 6],
+  ];
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <rect x="50" y="44" width="236" height="232" rx="12" fill="rgba(236,235,231,.04)" stroke="rgba(255,255,255,.16)" />
+      <text x="70" y="70" className="sc-txt">NOTES · SEM 4 · SIGNALS</text>
+      {lines.map(([y, n]) => (
+        <path key={y} d={`M70 ${y}q9-9 18 0${'t18 0'.repeat(n - 1)}`} fill="none" stroke="rgba(236,235,231,.42)" strokeWidth="1.6" strokeLinecap="round" />
+      ))}
+      <rect className="nv-hl" x="88" y="136" width="74" height="22" rx="4" />
+      <rect className="nv-scan" x="50" y="84" width="236" height="2" fill="#d4b06a" />
+      <g className="nv-search">
+        <rect x="312" y="52" width="130" height="30" rx="15" fill="rgba(236,235,231,.05)" stroke="rgba(212,176,106,.5)" />
+        <text x="330" y="72" style={{ ...t, fill: '#ecd6a4' }}>fourier</text>
+      </g>
+      <g className="nv-res">
+        <rect x="312" y="96" width="130" height="62" rx="10" fill="rgba(181,23,47,.14)" stroke="rgba(224,52,76,.55)" />
+        <text x="326" y="116" className="sc-txt" style={{ fill: '#ecd6a4' }}>MATCH · PAGE 3</text>
+        <text x="326" y="138" style={{ ...t, fill: '#ecebe7' }}>Fourier transform</text>
+        <text x="326" y="152" style={{ ...t, fill: '#a3a29d', fontSize: 11 }}>found in handwriting</text>
+      </g>
+      <g className="nv-bubble">
+        <rect x="70" y="302" width="340" height="52" rx="14" fill="rgba(212,176,106,.1)" stroke="rgba(212,176,106,.5)" />
+        <text x="90" y="324" className="sc-txt" style={{ fill: '#ecd6a4' }}>AI TUTOR · EXPLAINS IN YOUR LANGUAGE</text>
+        <text x="90" y="343" style={{ ...t, fill: '#ecebe7' }}>Unclear words are flagged, never guessed.</text>
+      </g>
+      <text x="240" y="384" textAnchor="middle" className="sc-txt">OCR ON DEVICE · EXAM LAB · SHARED LIBRARY</text>
+    </svg>
+  );
+}
+
+function CampusFixScene() {
+  const t = { fontFamily: 'Inter, sans-serif', fontSize: 13, letterSpacing: 0 };
+  const rows = [['Wi-Fi down on 2nd floor', '9d', '#e0344c'], ['Water leaking from tap', '3d', '#d4b06a'], ['Study table wobbling', '1d', '#a3a29d']];
+  return (
+    <svg viewBox="0 0 480 400" aria-hidden="true">
+      <rect x="60" y="40" width="360" height="124" rx="16" fill="rgba(236,235,231,.05)" stroke="rgba(255,255,255,.16)" />
+      <text x="82" y="64" className="sc-txt">BOYS HOSTEL A · ROOM 214</text>
+      <rect x="82" y="82" width="64" height="64" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.2)" />
+      <g className="nf-fan">
+        <ellipse cx="114" cy="98" rx="5" ry="12" fill="rgba(212,176,106,.55)" />
+        <ellipse cx="114" cy="98" rx="5" ry="12" fill="rgba(212,176,106,.55)" transform="rotate(120 114 114)" />
+        <ellipse cx="114" cy="98" rx="5" ry="12" fill="rgba(212,176,106,.55)" transform="rotate(240 114 114)" />
+      </g>
+      <circle cx="114" cy="114" r="4" className="sc-red" />
+      <text x="162" y="112" style={{ ...t, fill: '#ecebe7', fontSize: 15 }}>Ceiling fan not working</text>
+      <text x="162" y="132" style={{ ...t, fill: '#a3a29d', fontSize: 12 }}>photo attached</text>
+      <g textAnchor="end" style={{ font: '600 30px var(--mono)', letterSpacing: '.02em' }}>
+        <text x="404" y="120" className="nf-d nf-d0" fill="#ecd6a4">0d</text>
+        <text x="404" y="120" className="nf-d nf-d1" fill="#d4b06a">3d</text>
+        <text x="404" y="120" className="nf-d nf-d2" fill="#e0344c">7d</text>
+        <text x="404" y="120" className="nf-d nf-d3" fill="#ecd6a4">4d</text>
+      </g>
+      <text x="404" y="140" textAnchor="end" className="sc-txt nf-l1">DAYS PENDING</text>
+      <text x="404" y="140" textAnchor="end" className="sc-txt nf-l2" style={{ fill: '#ecd6a4' }}>DAYS TO CLOSE</text>
+      <path className="sc-dim" d="M110 210H370" strokeWidth="2" />
+      <path className="nf-prog" d="M110 210H370" strokeWidth="2" style={{ strokeDasharray: 260, strokeDashoffset: 260 }} />
+      {[['OPEN', 110, 'nf-c1'], ['IN PROGRESS', 240, 'nf-c2'], ['RESOLVED', 370, 'nf-c3']].map(([l, x, c]) => (
+        <g className={`nf-c ${c}`} key={l}>
+          <circle cx={x} cy="210" r="9" strokeWidth="1.4" />
+          <text x={x} y="240" textAnchor="middle" className="sc-txt">{l}</text>
+        </g>
+      ))}
+      {rows.map(([title, d, col], i) => (
+        <g className="nf-row" key={title} style={{ '--sd': `${i * 0.25}s` }}>
+          <rect x="60" y={268 + i * 34} width="360" height="28" rx="8" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.12)" />
+          <text x="76" y={286 + i * 34} style={{ ...t, fill: '#cfcdc7', fontSize: 12.5 }}>{title}</text>
+          <text x="404" y={286 + i * 34} textAnchor="end" className="sc-txt" style={{ fill: col }}>{d} PENDING</text>
+        </g>
+      ))}
+      <text x="240" y="386" textAnchor="middle" className="sc-txt">PUBLIC DAYS-PENDING · STUDENT · STAFF · WARDEN</text>
+    </svg>
+  );
+}
+
+const SCENES = { radar: BlindGuardScene, ir: SwachhFlushScene, wave: OptimusScene, shield: ScamShieldScene, book: BookCycleScene, connect: SeniorConnectScene, vault: NoteVaultScene, fix: CampusFixScene };
 
 export default function Projects() {
   return (
